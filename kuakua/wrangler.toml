@@ -1,0 +1,19 @@
+# Cloudflare Workers 配置文件
+# 文档: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "kuakuasiqi-api"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# KV 命名空间绑定
+# 部署前需要先创建: wrangler kv:namespace create COMPLIMENTS
+# 然后将返回的 ID 填入下面的 id 字段
+[[kv_namespaces]]
+binding = "COMPLIMENTS"
+id = "your_kv_namespace_id"  # 替换为实际的 KV namespace ID
+
+# 如果需要预览环境,也创建一个预览 KV
+# wrangler kv:namespace create COMPLIMENTS --preview
+# [[kv_namespaces.preview]]
+# binding = "COMPLIMENTS"
+# id = "your_preview_kv_namespace_id"
