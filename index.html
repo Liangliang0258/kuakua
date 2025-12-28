@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夸夸思琪 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #FFB7C5;
+            --color-accent: #FF69B4;
+            --color-accent-dark: #FF1493;
+            --color-bg: #FFF5F7;
+            --color-white: #FFFFFF;
+            --color-text-primary: #4A4A4A;
+            --color-text-secondary: #888888;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --shadow-soft: 0 4px 20px rgba(255, 105, 180, 0.15);
+            --shadow-hover: 0 8px 30px rgba(255, 105, 180, 0.25);
+            --shadow-modal: 0 10px 40px rgba(0, 0, 0, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--color-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        .app-header {
+            margin-bottom: 30px;
+        }
+
+        .app-title {
+            font-size: clamp(28px, 6vw, 42px);
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .app-subtitle {
+            font-size: clamp(14px, 3vw, 18px);
+            color: var(--color-text-secondary);
+        }
+
+        /* Compliment Card */
+        .compliment-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 80px 200px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compliment-card::before {
+            content: '❤';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 120px;
+            color: var(--color-primary);
+            opacity: 0.1;
+            transform: rotate(20deg);
+        }
+
+        .compliment-text {
+            font-size: clamp(28px, 5vw, 42px);
+            color: var(--color-accent);
+            line-height: 1.4;
+            font-weight: 700;
+            animation: fadeIn 0.5s ease;
+            white-space: nowrap;
+        }
+
+        .compliment-text.egg-golden {
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+            animation: goldenGlow 1s ease;
+        }
+
+        @keyframes goldenGlow {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--color-white);
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(90vw, 400px);
+            height: 100vh;
+            background: var(--color-white);
+            box-shadow: var(--shadow-modal);
+            transform: translateX(100%);
+            transition: transform var(--transition-normal);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-panel:not(.hidden) {
+            transform: translateX(0);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .panel-header h2 {
+            color: var(--color-accent);
+            font-size: 20px;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #f0f0f0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+        }
+
+        .close-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        /* Compliment List */
+        .compliment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .compliment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition-fast);
+        }
+
+        .compliment-item:hover {
+            background: #f5f5f5;
+        }
+
+        .compliment-item-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .compliment-item-text {
+            color: var(--color-text-primary);
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .compliment-item-meta {
+            color: var(--color-text-secondary);
+            font-size: 12px;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .compliment-item-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .edit-btn {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .edit-btn:hover {
+            background: var(--color-accent-dark);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .modal-content {
+            background: var(--color-white);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-modal);
+            text-align: center;
+            min-width: 300px;
+            max-width: 90vw;
+            width: 400px;
+            animation: modalPopIn 0.3s ease;
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-title {
+            color: var(--color-accent);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-family: inherit;
+            margin-bottom: 20px;
+            resize: none;
+            min-height: 100px;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-confirm, .btn-cancel {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-family: inherit;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: var(--color-text-secondary);
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 50;
+        }
+
+        .overlay:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--color-text-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            z-index: 400;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Rose Petals Canvas */
+        .rose-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        /* Loading */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 15px;
+            }
+
+            .compliment-card {
+                padding: 30px 20px;
+                min-height: 150px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+
+            .settings-panel {
+                width: 100vw;
+            }
+
+            .modal-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="app-header">
+            <h1 class="app-title">夸夸思琪 ❤️</h1>
+            <p class="app-subtitle">每天一句小甜蜜~</p>
+        </header>
+
+        <div class="compliment-card">
+            <div class="compliment-text" id="complimentText">加载中...</div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="refreshBtn" class="btn-primary">换一条 ✨</button>
+            <button id="addBtn" class="btn-secondary">添加 ❤️</button>
+            <button id="manageBtn" class="btn-secondary">管理 ⚙️</button>
+        </div>
+    </div>
+
+    <!-- Manage Panel -->
+    <aside id="managePanel" class="settings-panel hidden">
+        <div class="panel-header">
+            <h2>管理夸夸话</h2>
+            <button id="closeManage" class="close-btn">×</button>
+        </div>
+        <div class="panel-content">
+            <div id="complimentList" class="compliment-list">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </aside>
+
+    <!-- Add Modal -->
+    <div id="addModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">添加新的夸夸话 ❤️</h2>
+            <textarea id="newComplimentInput" class="modal-input" placeholder="写下你想对思琪说的话~" maxlength="200"></textarea>
+            <div class="modal-actions">
+                <button id="confirmAddBtn" class="btn-confirm">添加</button>
+                <button id="cancelAddBtn" class="btn-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">修改夸夸话 ✏️</h2>
+            <textarea id="editComplimentInput" class="modal-input" placeholder="修改内容~" maxlength="200"></textarea>
+            <div class="modal-actions">
+                <button id="confirmEditBtn" class="btn-confirm">保存</button>
+                <button id="cancelEditBtn" class="btn-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay hidden"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Rose Petals Canvas -->
+    <canvas id="roseCanvas" class="rose-canvas"></canvas>
+
+    <script>
+        // ==================== Configuration ====================
+        const Config = {
+            // GitHub Gist 配置
+            GITHUB_TOKEN: '', // 你的 GitHub Personal Access Token
+            GIST_ID: '',      // 你的 Gist ID (URL中的随机字符串)
+
+            // 或者使用 JSONBin (更简单,推荐)
+            USE_JSONBIN: false,
+            JSONBIN_KEY: '', // 从 https://jsonbin.io 获取
+            JSONBIN_ID: '',  // 创建 bin 后的 ID
+
+            EGG_INTERVAL: 20, // 彩蛋每20次出现一次
+            EGG_CONTENT: '老婆，我爱你',
+            DEFAULT_COMPLIMENTS: [
+                "思琪今天真漂亮! ❤️",
+                "思琪的笑容像阳光一样温暖~",
+                "今天的思琪也超可爱!",
+                "思琪的眼睛像星星一样亮✨",
+                "思琪穿什么都好看!",
+                "思琪真的超级温柔~",
+                "有思琪在身边真好!",
+                "思琪总是那么体贴人心❤️",
+                "思琪的善良让人感动",
+                "思琪是个小天使!",
+                "思琪太厉害了!",
+                "思琪做什么都很棒!",
+                "思琪的品味真好~",
+                "思琪聪明又可爱!",
+                "最喜欢思琪了! ❤️",
+                "思琪是世界上最棒的!",
+                "每天看到思琪就很开心~",
+                "思琪就是我的小幸运",
+                "有思琪的日子每天都甜蜜!",
+                "思琪,你是最重要的! ❤️"
+            ]
+        };
+
+        // ==================== Storage Keys ====================
+        const STORAGE_KEYS = {
+            COMPLIMENTS: 'kuakuasiqi_compliments',
+            CURRENT_USER: 'kuakuasiqi_user'
+        };
+
+        // ==================== Utils ====================
+        const Utils = {
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            },
+
+            randomFloat(min, max) {
+                return Math.random() * (max - min) + min;
+            },
+
+            formatDate(timestamp) {
+                const date = new Date(timestamp);
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${month}-${day}`;
+            },
+
+            showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+        };
+
+        // ==================== Rose Petals Engine ====================
+        const RoseEngine = {
+            canvas: null,
+            ctx: null,
+            petals: [],
+            animationId: null,
+
+            init(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+            },
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            },
+
+            createPetal() {
+                const colors = ['#FF69B4', '#FFB6C1', '#FF1493', '#FFC0CB', '#DB7093'];
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: -20,
+                    vx: Utils.randomFloat(-2, 2),
+                    vy: Utils.randomFloat(1, 3),
+                    size: Utils.randomFloat(8, 15),
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Utils.randomFloat(0, Math.PI * 2),
+                    rotationSpeed: Utils.randomFloat(-0.1, 0.1),
+                    opacity: 1,
+                    decay: Utils.randomFloat(0.002, 0.008),
+                    sway: Utils.randomFloat(0, Math.PI * 2),
+                    swaySpeed: Utils.randomFloat(0.02, 0.05)
+                };
+            },
+
+            burst() {
+                this.petals = [];
+                for (let i = 0; i < 100; i++) {
+                    this.petals.push(this.createPetal());
+                }
+                this.animate();
+            },
+
+            animate() {
+                const { ctx, canvas, petals } = this;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    const p = petals[i];
+
+                    p.vy += 0.01;
+                    p.x += p.vx + Math.sin(p.sway) * 0.5;
+                    p.y += p.vy;
+                    p.rotation += p.rotationSpeed;
+                    p.sway += p.swaySpeed;
+                    p.opacity -= p.decay;
+
+                    if (p.opacity <= 0 || p.y > canvas.height) {
+                        petals.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+                    this.drawRosePetal(ctx, p.size);
+                    ctx.restore();
+                }
+
+                if (petals.length > 0) {
+                    this.animationId = requestAnimationFrame(() => this.animate());
+                }
+            },
+
+            drawRosePetal(ctx, size) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-size / 2, -size / 2, -size, 0, 0, size);
+                ctx.bezierCurveTo(size, 0, size / 2, -size / 2, 0, 0);
+                ctx.fill();
+            },
+
+            stop() {
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                }
+                this.petals = [];
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+            }
+        };
+
+        // ==================== Cloud API Layer ====================
+        const CloudAPI = {
+            // 检查是否配置了云端
+            isConfigured() {
+                if (Config.USE_JSONBIN && Config.JSONBIN_KEY && Config.JSONBIN_ID) {
+                    return 'jsonbin';
+                }
+                if (Config.GITHUB_TOKEN && Config.GIST_ID) {
+                    return 'github';
+                }
+                return false;
+            },
+
+            // JSONBin API
+            async fetchFromJSONBin() {
+                try {
+                    const response = await fetch(`https://api.jsonbin.io/v3/b/${Config.JSONBIN_ID}`, {
+                        headers: {
+                            'X-Master-Key': Config.JSONBIN_KEY
+                        }
+                    });
+                    if (!response.ok) return null;
+                    const data = await response.json();
+                    return data.record;
+                } catch (error) {
+                    console.error('JSONBin fetch error:', error);
+                    return null;
+                }
+            },
+
+            async saveToJSONBin(compliments) {
+                try {
+                    const response = await fetch(`https://api.jsonbin.io/v3/b/${Config.JSONBIN_ID}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': Config.JSONBIN_KEY
+                        },
+                        body: JSON.stringify(compliments)
+                    });
+                    return response.ok;
+                } catch (error) {
+                    console.error('JSONBin save error:', error);
+                    return false;
+                }
+            },
+
+            // GitHub Gist API
+            async fetchFromGitHub() {
+                try {
+                    const response = await fetch(`https://api.github.com/gists/${Config.GIST_ID}`, {
+                        headers: {
+                            'Authorization': `Bearer ${Config.GITHUB_TOKEN}`,
+                            'Accept': 'application/vnd.github.v3+json'
+                        }
+                    });
+                    if (!response.ok) return null;
+                    const data = await response.json();
+                    const file = Object.values(data.files)[0];
+                    return JSON.parse(file.content);
+                } catch (error) {
+                    console.error('GitHub fetch error:', error);
+                    return null;
+                }
+            },
+
+            async saveToGitHub(compliments) {
+                try {
+                    // 先获取当前的 gist
+                    const getResponse = await fetch(`https://api.github.com/gists/${Config.GIST_ID}`, {
+                        headers: {
+                            'Authorization': `Bearer ${Config.GITHUB_TOKEN}`
+                        }
+                    });
+
+                    if (!getResponse.ok) return false;
+
+                    const gistData = await getResponse.json();
+                    const fileName = Object.keys(gistData.files)[0];
+                    const currentHash = gistData.files[fileName].sha;
+
+                    // 更新 gist
+                    const response = await fetch(`https://api.github.com/gists/${Config.GIST_ID}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Authorization': `Bearer ${Config.GITHUB_TOKEN}`,
+                            'Content-Type': 'application/vnd.github.v3+json'
+                        },
+                        body: JSON.stringify({
+                            files: {
+                                [fileName]: {
+                                    content: JSON.stringify(compliments, null, 2)
+                                }
+                            }
+                        })
+                    });
+                    return response.ok;
+                } catch (error) {
+                    console.error('GitHub save error:', error);
+                    return false;
+                }
+            }
+        };
+
+        // ==================== Data Layer ====================
+        const DataLayer = {
+            compliments: [],
+
+            async init() {
+                // 先尝试从云端加载
+                const cloudType = CloudAPI.isConfigured();
+                if (cloudType) {
+                    const cloudData = await this.fetchFromCloud(cloudType);
+                    if (cloudData && cloudData.length > 0) {
+                        this.compliments = cloudData;
+                        this.saveToStorage();
+                        console.log(`✓ 已从${cloudType === 'jsonbin' ? 'JSONBin' : 'GitHub'}加载数据`);
+                        return;
+                    }
+                }
+
+                // 降级到本地存储
+                this.loadFromStorage();
+                if (this.compliments.length === 0) {
+                    this.initDefaultCompliments();
+                }
+            },
+
+            async fetchFromCloud(cloudType) {
+                try {
+                    if (cloudType === 'jsonbin') {
+                        return await CloudAPI.fetchFromJSONBin();
+                    } else if (cloudType === 'github') {
+                        return await CloudAPI.fetchFromGitHub();
+                    }
+                } catch (error) {
+                    console.error('云端加载失败:', error);
+                    return null;
+                }
+            },
+
+            async syncToCloud() {
+                const cloudType = CloudAPI.isConfigured();
+                if (!cloudType) return false;
+
+                try {
+                    if (cloudType === 'jsonbin') {
+                        return await CloudAPI.saveToJSONBin(this.compliments);
+                    } else if (cloudType === 'github') {
+                        return await CloudAPI.saveToGitHub(this.compliments);
+                    }
+                } catch (error) {
+                    console.error('云端同步失败:', error);
+                    return false;
+                }
+            },
+
+            loadFromStorage() {
+                const stored = localStorage.getItem(STORAGE_KEYS.COMPLIMENTS);
+                if (stored) {
+                    this.compliments = JSON.parse(stored);
+                }
+            },
+
+            saveToStorage() {
+                localStorage.setItem(STORAGE_KEYS.COMPLIMENTS, JSON.stringify(this.compliments));
+                // 同时同步到云端
+                this.syncToCloud();
+            },
+
+            initDefaultCompliments() {
+                this.compliments = Config.DEFAULT_COMPLIMENTS.map(content => ({
+                    id: Utils.generateId(),
+                    content,
+                    createdBy: 'user',
+                    createdAt: Date.now()
+                }));
+                this.saveToStorage();
+            },
+
+            getAll() {
+                return [...this.compliments];
+            },
+
+            getRandom() {
+                if (this.compliments.length === 0) {
+                    return null;
+                }
+                const index = Math.floor(Math.random() * this.compliments.length);
+                return this.compliments[index];
+            },
+
+            async add(content) {
+                const compliment = {
+                    id: Utils.generateId(),
+                    content,
+                    createdBy: 'user',
+                    createdAt: Date.now()
+                };
+                this.compliments.unshift(compliment);
+                this.saveToStorage();
+
+                // 等待云端同步完成
+                await this.syncToCloud();
+                return compliment;
+            },
+
+            async delete(id) {
+                this.compliments = this.compliments.filter(c => c.id !== id);
+                this.saveToStorage();
+
+                // 等待云端同步完成
+                await this.syncToCloud();
+            }
+        };
+
+        // ==================== UI Layer ====================
+        const UILayer = {
+            elements: {},
+
+            init() {
+                this.elements = {
+                    complimentText: document.getElementById('complimentText'),
+                    refreshBtn: document.getElementById('refreshBtn'),
+                    addBtn: document.getElementById('addBtn'),
+                    manageBtn: document.getElementById('manageBtn'),
+                    managePanel: document.getElementById('managePanel'),
+                    closeManage: document.getElementById('closeManage'),
+                    complimentList: document.getElementById('complimentList'),
+                    addModal: document.getElementById('addModal'),
+                    newComplimentInput: document.getElementById('newComplimentInput'),
+                    confirmAddBtn: document.getElementById('confirmAddBtn'),
+                    cancelAddBtn: document.getElementById('cancelAddBtn'),
+                    editModal: document.getElementById('editModal'),
+                    editComplimentInput: document.getElementById('editComplimentInput'),
+                    confirmEditBtn: document.getElementById('confirmEditBtn'),
+                    cancelEditBtn: document.getElementById('cancelEditBtn'),
+                    overlay: document.getElementById('overlay'),
+                    roseCanvas: document.getElementById('roseCanvas')
+                };
+            },
+
+            showCompliment(compliment, isEgg = false) {
+                const text = this.elements.complimentText;
+                text.style.animation = 'none';
+                text.offsetHeight; // Trigger reflow
+
+                if (isEgg) {
+                    text.style.animation = 'goldenGlow 1s ease';
+                    text.classList.add('egg-golden');
+                    text.textContent = compliment.content;
+                    setTimeout(() => text.classList.remove('egg-golden'), 1000);
+                } else {
+                    text.style.animation = 'fadeIn 0.5s ease';
+                    text.textContent = compliment.content + ' ❤️';
+                }
+            },
+
+            showManage() {
+                this.elements.managePanel.classList.remove('hidden');
+                this.elements.overlay.classList.remove('hidden');
+            },
+
+            hideManage() {
+                this.elements.managePanel.classList.add('hidden');
+                this.elements.overlay.classList.add('hidden');
+            },
+
+            showAddModal() {
+                this.elements.addModal.classList.remove('hidden');
+                this.elements.overlay.classList.remove('hidden');
+                this.elements.newComplimentInput.focus();
+            },
+
+            hideAddModal() {
+                this.elements.addModal.classList.add('hidden');
+                this.elements.overlay.classList.add('hidden');
+                this.elements.newComplimentInput.value = '';
+            },
+
+            showEditModal(currentContent) {
+                this.elements.editModal.classList.remove('hidden');
+                this.elements.overlay.classList.remove('hidden');
+                this.elements.editComplimentInput.value = currentContent;
+                this.elements.editComplimentInput.focus();
+            },
+
+            hideEditModal() {
+                this.elements.editModal.classList.add('hidden');
+                this.elements.overlay.classList.add('hidden');
+                this.elements.editComplimentInput.value = '';
+            },
+
+            renderComplimentList(compliments) {
+                const container = this.elements.complimentList;
+
+                if (compliments.length === 0) {
+                    container.innerHTML = '<div class="empty-state">还没有夸夸话哦~</div>';
+                    return;
+                }
+
+                container.innerHTML = compliments.map(item => `
+                    <div class="compliment-item" data-id="${item.id}">
+                        <div class="compliment-item-content">
+                            <div class="compliment-item-text">${this.escapeHtml(item.content)}</div>
+                            <div class="compliment-item-meta">${Utils.formatDate(item.createdAt)}</div>
+                        </div>
+                        <div class="compliment-item-actions">
+                            <button class="edit-btn" onclick="App.handleEditItem('${item.id}')">✏️</button>
+                            <button class="delete-btn" onclick="App.handleDelete('${item.id}')">×</button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            },
+
+            hideAllOverlays() {
+                this.hideManage();
+                this.hideAddModal();
+                this.hideEditModal();
+            },
+
+            setLoading(isLoading) {
+                const card = document.querySelector('.compliment-card');
+                if (isLoading) {
+                    card.classList.add('loading');
+                } else {
+                    card.classList.remove('loading');
+                }
+            }
+        };
+
+        // ==================== Application ====================
+        const App = {
+            async init() {
+                UILayer.init();
+                RoseEngine.init(UILayer.elements.roseCanvas);
+                this.bindEvents();
+
+                // 等待数据加载完成
+                await DataLayer.init();
+
+                // 数据加载完成后显示第一条
+                this.showRandomCompliment();
+                this.startAutoRefresh();
+            },
+
+            displayCount: 0, // 显示次数计数器
+
+            autoRefreshTimer: null,
+
+            startAutoRefresh() {
+                // 清除旧的定时器
+                if (this.autoRefreshTimer) {
+                    clearInterval(this.autoRefreshTimer);
+                }
+                // 每60秒自动刷新
+                this.autoRefreshTimer = setInterval(() => {
+                    this.showRandomCompliment();
+                }, 60000);
+            },
+
+            bindEvents() {
+                const ui = UILayer.elements;
+
+                ui.refreshBtn.addEventListener('click', () => {
+                    this.showRandomCompliment();
+                    this.startAutoRefresh(); // 重置定时器
+                });
+                ui.addBtn.addEventListener('click', () => UILayer.showAddModal());
+                ui.manageBtn.addEventListener('click', () => {
+                    UILayer.renderComplimentList(DataLayer.getAll());
+                    UILayer.showManage();
+                });
+
+                ui.closeManage.addEventListener('click', () => UILayer.hideManage());
+                ui.overlay.addEventListener('click', () => UILayer.hideAllOverlays());
+
+                ui.confirmAddBtn.addEventListener('click', () => this.handleAdd());
+                ui.cancelAddBtn.addEventListener('click', () => UILayer.hideAddModal());
+
+                ui.confirmEditBtn.addEventListener('click', () => this.handleConfirmEdit());
+                ui.cancelEditBtn.addEventListener('click', () => UILayer.hideEditModal());
+
+                ui.newComplimentInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.handleAdd();
+                    }
+                });
+            },
+
+            showRandomCompliment() {
+                UILayer.setLoading(true);
+                this.displayCount++;
+
+                setTimeout(() => {
+                    // 检查是否触发彩蛋
+                    const isEgg = this.displayCount % Config.EGG_INTERVAL === 0;
+
+                    if (isEgg) {
+                        // 触发彩蛋
+                        RoseEngine.burst();
+                        UILayer.showCompliment({ content: Config.EGG_CONTENT }, true);
+                    } else {
+                        // 普通显示
+                        const compliment = DataLayer.getRandom();
+                        if (compliment) {
+                            UILayer.showCompliment(compliment, false);
+                        }
+                    }
+                    UILayer.setLoading(false);
+                }, 300);
+            },
+
+            async handleAdd() {
+                const content = UILayer.elements.newComplimentInput.value.trim();
+
+                if (!content) {
+                    Utils.showToast('请输入内容哦~');
+                    return;
+                }
+
+                if (content.length > 200) {
+                    Utils.showToast('内容太长啦,短一点~');
+                    return;
+                }
+
+                await DataLayer.add(content);
+                UILayer.hideAddModal();
+                Utils.showToast('添加成功~');
+            },
+
+            async handleDelete(id) {
+                if (confirm('确定要删除这条夸夸话吗?')) {
+                    await DataLayer.delete(id);
+                    UILayer.renderComplimentList(DataLayer.getAll());
+                    Utils.showToast('已删除~');
+                }
+            },
+
+            currentCompliment: null,
+
+            handleEditItem(id) {
+                const compliments = DataLayer.getAll();
+                this.currentCompliment = compliments.find(c => c.id === id);
+                if (this.currentCompliment) {
+                    UILayer.showEditModal(this.currentCompliment.content);
+                }
+            },
+
+            async handleConfirmEdit() {
+                const newContent = UILayer.elements.editComplimentInput.value.trim();
+
+                if (!newContent) {
+                    Utils.showToast('请输入内容哦~');
+                    return;
+                }
+
+                if (newContent.length > 200) {
+                    Utils.showToast('内容太长啦,短一点~');
+                    return;
+                }
+
+                if (this.currentCompliment) {
+                    // 修改现有的
+                    await DataLayer.delete(this.currentCompliment.id);
+                    await DataLayer.add(newContent);
+                    this.currentCompliment = null;
+                } else {
+                    // 当前显示的是默认数据,添加为新的
+                    await DataLayer.add(newContent);
+                }
+
+                UILayer.hideEditModal();
+                UILayer.hideManage();
+                UILayer.renderComplimentList(DataLayer.getAll());
+                Utils.showToast('保存成功~');
+            }
+        };
+
+        // ==================== Initialize ====================
+        document.addEventListener('DOMContentLoaded', async () => await App.init());
+    </script>
+</body>
+</html>
